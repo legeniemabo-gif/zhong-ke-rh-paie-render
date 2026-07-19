@@ -1,0 +1,31 @@
+{
+  "name": "zhong-ke-rh-paie-render",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Plateforme RH, paie et QHSE de ZHONG KE CAOUTCHOU - Render + Neon PostgreSQL",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"nodemon server/index.js\"",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "db:schema": "node scripts/run-sql.js database/schema.sql",
+    "db:seed": "node scripts/run-sql.js database/seed.sql",
+    "db:setup": "npm run db:schema && npm run db:seed"
+  },
+  "engines": {"node": ">=20"},
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "nodemon": "^3.1.10",
+    "vite": "^7.0.0"
+  }
+}
